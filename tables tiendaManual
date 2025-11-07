@@ -1,0 +1,48 @@
+CREATE TABLE Cliente (
+    CodCliente INT AUTO_INCREMENT PRIMARY KEY,
+    Nombres VARCHAR(100) NOT NULL,
+    Ape_Paterno VARCHAR(100),
+    Ape_Materno VARCHAR(100),
+    Ruc VARCHAR(15),
+    RazonSocial VARCHAR(150),
+    Telefono VARCHAR(15),
+    Indicador CHAR(1) DEFAULT 'A'
+);
+
+
+CREATE TABLE TipoProducto (
+    CodTipoProducto INT AUTO_INCREMENT PRIMARY KEY,
+    DescTipoProducto VARCHAR(100) NOT NULL,
+    Indicador CHAR(1) DEFAULT 'A'
+);
+
+CREATE TABLE Producto (
+    CodProducto INT AUTO_INCREMENT PRIMARY KEY,
+    DescProducto VARCHAR(100) NOT NULL,
+    Precio DECIMAL(10,2) NOT NULL,
+    Stock INT DEFAULT 0,
+    CodTipoProducto INT,
+    Indicador CHAR(1) DEFAULT 'A',
+    FOREIGN KEY (CodTipoProducto) REFERENCES TipoProducto(CodTipoProducto)
+);
+
+CREATE TABLE Venta (
+    CodVenta INT AUTO_INCREMENT PRIMARY KEY,
+    CodCliente INT,
+    FechaVenta DATE NOT NULL,
+    MontoTotal DECIMAL(10,2),
+    MontoIGV DECIMAL(10,2),
+    Indicador CHAR(1) DEFAULT 'A',
+    FOREIGN KEY (CodCliente) REFERENCES Cliente(CodCliente)
+);
+
+CREATE TABLE DetalleVenta (
+    CodDetalleVenta INT AUTO_INCREMENT PRIMARY KEY,
+    CodVenta INT,
+    CodProducto INT,
+    UnidadesVendidas INT NOT NULL,
+    CostoFinal DECIMAL(10,2),
+    Indicador CHAR(1) DEFAULT 'A',
+    FOREIGN KEY (CodVenta) REFERENCES Venta(CodVenta),
+    FOREIGN KEY (CodProducto) REFERENCES Producto(CodProducto)
+);
